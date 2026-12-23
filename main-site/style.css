@@ -219,13 +219,16 @@ svg {
 
 /* ─── Glassmorphism Card ─── */
 .glass-card {
-  background: var(--surface);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: 0 4px 24px var(--shadow), 0 1px 0 var(--glass-inset) inset;
+  box-shadow: var(--card-shadow);
   transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* The dialogs keep their own shadow. glass.js makes them liquid. */
+.glass-card:where(.modal) {
+  box-shadow: 0 4px 24px var(--shadow), 0 1px 0 var(--glass-inset) inset;
 }
 
 .glass-card:hover {
@@ -2923,5 +2926,30 @@ mark {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Liquid glass, per docs/liquid-glass-spec.md ─── */
+:root[data-mode] { --brand-ink: var(--brand-text); }
+
+/* A toast keeps its own colour under its text. */
+.toast { --lens-tint: color-mix(in srgb, var(--text) 90%, transparent); }
+.toast.success { --lens-tint: color-mix(in srgb, var(--ok) 92%, transparent); }
+.toast.error { --lens-tint: color-mix(in srgb, var(--danger) 92%, transparent); }
+
+/* Dimming only. A blur here would blind the dialog's own glass. */
+.liquid-glass .modal-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* On wide screens the sidebar is a column of the page, not a drawer. */
+@media (min-width: 900px) {
+  .liquid-glass .sidebar[data-lens] {
+    background-color: var(--surface) !important;
+    border-color: var(--border) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
   }
 }

@@ -89,6 +89,7 @@
         })();
     </script>
 
+    <link rel="stylesheet" href="/liquid-glass.css">
     <link rel="stylesheet" href="/style.css">
     <!-- classic + light before script.js syncs it to the resolved combination -->
     <meta name="theme-color" content="#ffffff" />
@@ -1059,6 +1060,11 @@
                 </button>
             </div>
             <p class="mode-note" id="modeNote" hidden></p>
+            <div class="mode-toggle" role="group" aria-label="Graphics">
+                <button class="mode-btn" data-glass-quality="high" type="button" aria-pressed="false">High graphics</button>
+                <button class="mode-btn" data-glass-quality="low" type="button" aria-pressed="false">Low graphics</button>
+            </div>
+            <p class="mode-note">High is liquid glass. Low is plain frosted glass, for a slower device.</p>
             <div class="theme-grid" id="theme-grid"></div>
         </div>
     </div>
@@ -1352,6 +1358,7 @@
             </div>
         </div>
     </div>
+    <script type="module" src="/glass.js"></script>
 </body>
 
 </html>

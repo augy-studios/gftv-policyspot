@@ -238,7 +238,7 @@ function syncThemeMeta() {
 function syncModeControls() {
     const preference = getModePreference();
     const resolvedMode = document.documentElement.getAttribute('data-mode');
-    document.querySelectorAll('.mode-btn').forEach(modeButton => {
+    document.querySelectorAll('.mode-btn[data-mode]').forEach(modeButton => {
         const isPressed = modeButton.dataset.mode === preference;
         modeButton.classList.toggle('active', isPressed);
         if (isPressed) {

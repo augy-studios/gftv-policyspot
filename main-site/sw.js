@@ -2,7 +2,7 @@
 // serves. The browser compares this file byte for byte: if nothing here
 // changes, no reader is ever told a new version exists. Treat a forgotten
 // bump as a build error, not a habit. See update-bar-spec.md.
-const CACHE_VERSION = 'v10';
+const CACHE_VERSION = 'v11';
 const CACHE_NAME = `gftv-policyspot-${CACHE_VERSION}`;
 
 // The app shell. Served cache-first, so a reader keeps the version they
@@ -11,7 +11,10 @@ const APP_SHELL_FILES = [
   "/",
   "/index.html",
   "/404.html",
+  "/liquid-glass.css",
   "/style.css",
+  "/glass.js",
+  "/glass-page.js",
   "/script.js",
   "/official-bar.js",
   "/assets/fonts/ProximaNova-Regular.woff2",
